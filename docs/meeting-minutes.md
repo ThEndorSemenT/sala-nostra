@@ -7,7 +7,7 @@ A feature of the meeting platform. Meetings are recorded and turned into minutes
 ## Editorial rules
 
 - Keep only information that is valuable to the meeting's purpose.
-- Leave out speculation ans conspiracy.
+- Leave out speculation and conspiracy.
 - Leave out people speaking badly of each other, and anything else that would create bad feeling in the team.
 
 ## To define
