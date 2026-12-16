@@ -1,0 +1,4 @@
+# GitHub Pages builds this folder. Only the landing page is published:
+# the project notes stay out of the site.
+exclude:
+  - "*.md"

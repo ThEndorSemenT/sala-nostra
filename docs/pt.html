@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala Nostra · Reuniões onde todos têm voz</title>
+  <meta name="description" content="A Sala Nostra é uma sala de reuniões online feita para participar: rondas de apresentação, temas de conversa, votações que qualquer pessoa pode propor e atas que guardam só o que importa. A partir de 20 € por mês.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="pt-PT" href="pt.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='white' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --ink:#1c1917;--ink-2:#57534e;--ink-3:#78716c;
+      --paper:#fbf8f3;--card:#ffffff;--line:#e7e1d8;
+      --terra:#c2410c;--terra-dark:#9a3412;--terra-soft:#fdeee4;
+      --olive:#4d7c0f;--olive-soft:#eef5e3;
+      --radius:16px;
+      --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+      --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:var(--terra-dark)}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+    h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+    h2{font-size:clamp(1.9rem,3.5vw,2.6rem);letter-spacing:-.01em}
+    h3{font-size:1.25rem}
+    .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+    .lead{font-size:1.15rem;color:var(--ink-2);max-width:620px}
+    section{padding:96px 0}
+    .section-head{margin-bottom:48px}
+    .section-head .lead{margin-top:14px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:10;background:rgba(251,248,243,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+    .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--terra);color:#fff;display:grid;place-items:center;font-size:.85rem;letter-spacing:.02em}
+    nav{display:flex;align-items:center;gap:28px}
+    nav a{color:var(--ink-2);text-decoration:none;font-size:.95rem}
+    nav a:hover{color:var(--ink)}
+    .btn{white-space:nowrap;display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.98rem;transition:background .15s,transform .15s}
+    .btn-primary{background:var(--terra);color:#fff}
+    .btn-primary:hover{background:var(--terra-dark)}
+    .btn-ghost{color:var(--ink);border:1px solid var(--line);background:var(--card)}
+    .btn-ghost:hover{border-color:var(--ink-3)}
+    nav .btn{padding:9px 18px;color:#fff}
+    .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+    .lang a{font-size:.8rem;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px;color:var(--ink-3)}
+    .lang a[aria-current="page"]{background:var(--ink);color:#fff}
+
+    /* Hero */
+    .hero{padding:80px 0 96px}
+    .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+    .hero h1{font-size:clamp(2.6rem,5.6vw,4.3rem);letter-spacing:-.02em;margin:16px 0 20px}
+    .hero h1 em{font-style:italic;color:var(--terra)}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-note{margin-top:18px;font-size:.92rem;color:var(--ink-3)}
+
+    .room{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 30px 60px -30px rgba(28,25,23,.25)}
+    .room-bar{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--ink-3);padding:2px 4px 14px}
+    .room-bar b{color:var(--ink);font-weight:600}
+    .live{display:inline-flex;align-items:center;gap:6px}
+    .live:before{content:"";width:8px;height:8px;border-radius:50%;background:#dc2626}
+    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .tile{aspect-ratio:4/3;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:1.05rem;position:relative}
+    .tile small{position:absolute;left:8px;bottom:6px;font-size:.68rem;font-weight:500;opacity:.9}
+    .tile.speaking{outline:3px solid var(--terra);outline-offset:2px}
+    .t1{background:#b45309}.t2{background:#4d7c0f}.t3{background:#0f766e}.t4{background:#7c3aed}.t5{background:#be185d}.t6{background:#1d4ed8}
+    .vote-card{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
+    .vote-card .who{font-size:.75rem;color:var(--ink-3)}
+    .vote-card .q{font-weight:600;margin:2px 0 10px}
+    .bar{display:flex;align-items:center;gap:10px;font-size:.85rem;margin-top:6px}
+    .bar span:first-child{width:96px;flex:none}
+    .bar .track{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+    .bar .fill{height:100%;border-radius:4px;background:var(--terra)}
+    .bar .fill.alt{background:var(--olive)}
+    .bar b{width:34px;text-align:right;font-weight:600}
+
+    /* Features */
+    .features{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .feature{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--paper)}
+    .icon{width:44px;height:44px;border-radius:12px;background:var(--terra-soft);color:var(--terra);display:grid;place-items:center;margin-bottom:18px}
+    .icon svg{width:22px;height:22px}
+    .feature p{color:var(--ink-2);margin:10px 0 0;font-size:.98rem}
+
+    /* Spotlights */
+    .spot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .spot.flip .visual{order:-1}
+    .spot p{color:var(--ink-2)}
+    .steps{list-style:none;padding:0;margin:24px 0 0;counter-reset:s}
+    .steps li{counter-increment:s;position:relative;padding:0 0 16px 46px;color:var(--ink-2)}
+    .steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--terra-soft);color:var(--terra-dark);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+    .steps li b{color:var(--ink)}
+    .visual{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+    .rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .round-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+    .group{display:flex;flex-wrap:wrap;gap:5px;padding:10px;border:1px dashed var(--line);border-radius:12px;margin-bottom:10px}
+    .dot{width:22px;height:22px;border-radius:50%;color:#fff;font-size:.62rem;font-weight:700;display:grid;place-items:center}
+    .prompt{margin-top:18px;text-align:center;border-radius:14px;background:var(--ink);color:#fff;padding:22px}
+    .prompt small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+    .prompt span{font-family:var(--serif);font-size:1.9rem;font-style:italic}
+    .proposals{display:flex;flex-direction:column;gap:12px}
+    .proposal{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper);display:flex;justify-content:space-between;gap:16px;align-items:center}
+    .proposal .who{font-size:.75rem;color:var(--ink-3)}
+    .proposal .q{font-weight:600}
+    .pill{flex:none;font-size:.75rem;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--olive-soft);color:var(--olive)}
+    .pill.open{background:var(--terra-soft);color:var(--terra-dark)}
+    .checks{list-style:none;padding:0;margin:22px 0 0}
+    .checks li{padding-left:28px;position:relative;margin-bottom:10px;color:var(--ink-2)}
+    .checks li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--terra);border-bottom:2.5px solid var(--terra);transform:rotate(-45deg)}
+    .minutes{font-size:.92rem}
+    .minutes .row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .minutes .row:last-child{border:0}
+    .minutes .tag{flex:none;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:6px;height:fit-content}
+    .tag.dec{background:var(--olive-soft);color:var(--olive)}
+    .tag.act{background:var(--terra-soft);color:var(--terra-dark)}
+    .tag.vote{background:#ede9fe;color:#6d28d9}
+    .minutes .cut{color:var(--ink-3);text-decoration:line-through}
+
+    /* Q&A */
+    .faq{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+    details{border-bottom:1px solid var(--line)}
+    details:first-of-type{border-top:1px solid var(--line)}
+    summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:1.05rem;position:relative}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:400;color:var(--terra)}
+    details[open] summary:after{content:"–"}
+    details p{margin:0 0 20px;color:var(--ink-2);padding-right:40px}
+
+    /* Pricing */
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+    .plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column}
+    .plan.featured{border:2px solid var(--terra);position:relative}
+    .plan.featured .badge{position:absolute;top:-13px;left:32px;background:var(--terra);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+    .plan .for{color:var(--ink-3);font-size:.92rem;margin-top:6px;min-height:2.9em}
+    .price{margin:22px 0 4px;font-family:var(--serif)}
+    .price .from{font-family:var(--sans);font-size:.85rem;color:var(--ink-3);display:block}
+    .price b{font-size:2.8rem;font-weight:600}
+    .price span{color:var(--ink-3)}
+    .price-talk{font-size:1.8rem;line-height:1.5}
+    .plan ul{list-style:none;padding:0;margin:20px 0 28px;flex:1}
+    .plan li{padding:7px 0 7px 26px;position:relative;font-size:.95rem;color:var(--ink-2)}
+    .plan li:before{content:"";position:absolute;left:2px;top:14px;width:11px;height:6px;border-left:2px solid var(--terra);border-bottom:2px solid var(--terra);transform:rotate(-45deg)}
+    .plan li b{color:var(--ink)}
+    .plan .btn{text-align:center}
+    .cap{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:var(--terra-soft);border-radius:var(--radius);padding:20px 24px;color:var(--ink-2);font-size:.95rem}
+    .cap svg{flex:none;width:22px;height:22px;color:var(--terra);margin-top:2px}
+    .cap b{color:var(--ink)}
+
+    footer{padding:48px 0;color:var(--ink-3);font-size:.9rem}
+    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    footer a{color:var(--ink-2)}
+
+    @media (max-width:900px){
+      section{padding:72px 0}
+      .hero .wrap,.spot .wrap,.faq .wrap{grid-template-columns:1fr;gap:40px}
+      .spot.flip .visual{order:0}
+      .grid,.plans{grid-template-columns:1fr}
+      nav > a:not(.btn){display:none}
+      nav{gap:12px}
+      .hero{padding:48px 0 72px}
+    }
+    @media (max-width:420px){
+      nav .btn{display:none}
+      .rounds{grid-template-columns:1fr}
+      .plan{padding:26px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark">SN</span>Sala Nostra</a>
+    <nav>
+      <a href="#features">Funcionalidades</a>
+      <a href="#voting">Votações</a>
+      <a href="#faq">Perguntas</a>
+      <a href="#pricing">Preços</a>
+      <div class="lang" role="group" aria-label="Idioma"><a href="./" hreflang="en" lang="en">EN</a><a href="pt.html" hreflang="pt-PT" aria-current="page">PT</a></div>
+      <a class="btn btn-primary" href="#pricing">Ver planos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Reuniões online</span>
+        <h1>Reuniões onde <em>todos</em> têm voz.</h1>
+        <p class="lead">A Sala Nostra é uma sala de reuniões online feita para participar, não só para ouvir. Todos se apresentam, todos podem propor uma votação e as atas guardam só o que faz a equipa avançar.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#pricing">Planos a partir de 20 €/mês</a>
+          <a class="btn btn-ghost" href="#features">Como funciona</a>
+        </div>
+      </div>
+
+      <div class="room" aria-label="Ilustração de uma reunião na Sala Nostra com uma votação a decorrer">
+        <div class="room-bar"><b>Reunião de equipa de segunda</b><span class="live">A gravar</span></div>
+        <div class="tiles" aria-hidden="true">
+          <div class="tile t1 speaking">AM<small>Ana</small></div>
+          <div class="tile t2">JR<small>João</small></div>
+          <div class="tile t3">LB<small>Lena</small></div>
+          <div class="tile t4">MK<small>Marek</small></div>
+          <div class="tile t5">SO<small>Sofia</small></div>
+          <div class="tile t6">TD<small>Tom</small></div>
+        </div>
+        <div class="vote-card">
+          <div class="who">Proposta do João</div>
+          <div class="q">Passar a reunião semanal para terça?</div>
+          <div class="bar"><span>Sim</span><div class="track"><div class="fill" style="width:67%"></div></div><b>4</b></div>
+          <div class="bar"><span>Não</span><div class="track"><div class="fill alt" style="width:33%"></div></div><b>2</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Funcionalidades</span>
+        <h2>Tudo o que uma reunião precisa,<br>e o que sempre lhe faltou.</h2>
+      </div>
+      <div class="grid">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
+          <h3>Reuniões por vídeo</h3>
+          <p>Reúna-se online com vídeo e áudio, sejam cinco pessoas ou uma sala cheia.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 9.5 10.5 15.5M15.5 9.5l-2 6M9 7h6"/></svg></div>
+          <h3>Rondas de apresentação</h3>
+          <p>Os grupos grandes dividem-se em pequenos e vão rodando até todos se conhecerem.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <h3>Temas de conversa</h3>
+          <p>Aparece uma palavra no ecrã, para ninguém ficar sem saber o que dizer.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
+          <h3>Votações que todos podem propor</h3>
+          <p>Qualquer participante pode pôr uma questão à sala, e todos votam ali mesmo.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3>Gravações e atas</h3>
+          <p>As reuniões são gravadas e transformadas em atas que guardam só o que é útil à equipa.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div>
+          <h3>Fundos personalizados</h3>
+          <p>Mude o fundo da reunião à medida da sua marca ou do seu estilo, incluindo fundos animados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot" id="rounds">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Rondas de apresentação</span>
+        <h2>Vinte e cinco pessoas.<br>Todos se conhecem.</h2>
+        <p class="lead" style="margin-top:14px">Numa reunião grande, a maioria das pessoas nunca chega a ouvir a maioria das outras. As rondas de apresentação resolvem isso sem ninguém ter de organizar nada.</p>
+        <ol class="steps">
+          <li><b>Dividir.</b> A reunião principal faz uma pausa e todos passam para grupos pequenos, de cerca de cinco pessoas.</li>
+          <li><b>Falar à vez.</b> Cada pessoa tem 30 a 60 segundos para falar enquanto as outras ouvem.</li>
+          <li><b>Rodar.</b> Os grupos baralham-se e em cada ronda conhece pessoas novas.</li>
+          <li><b>Voltar a juntar.</b> Quando todos se conheceram, a reunião principal continua.</li>
+        </ol>
+      </div>
+      <div class="visual" aria-label="Ilustração: pessoas a rodar entre grupos pequenos ao longo das rondas">
+        <div class="rounds" aria-hidden="true">
+          <div>
+            <div class="round-label">Ronda 1</div>
+            <div class="group"><span class="dot t1">A</span><span class="dot t1">B</span><span class="dot t1">C</span></div>
+            <div class="group"><span class="dot t2">D</span><span class="dot t2">E</span><span class="dot t2">F</span></div>
+            <div class="group"><span class="dot t3">G</span><span class="dot t3">H</span><span class="dot t3">I</span></div>
+          </div>
+          <div>
+            <div class="round-label">Ronda 2</div>
+            <div class="group"><span class="dot t1">A</span><span class="dot t2">D</span><span class="dot t3">G</span></div>
+            <div class="group"><span class="dot t1">B</span><span class="dot t2">E</span><span class="dot t3">H</span></div>
+            <div class="group"><span class="dot t1">C</span><span class="dot t2">F</span><span class="dot t3">I</span></div>
+          </div>
+          <div>
+            <div class="round-label">Ronda 3</div>
+            <div class="group"><span class="dot t1">A</span><span class="dot t2">E</span><span class="dot t3">I</span></div>
+            <div class="group"><span class="dot t1">B</span><span class="dot t2">F</span><span class="dot t3">G</span></div>
+            <div class="group"><span class="dot t1">C</span><span class="dot t2">D</span><span class="dot t3">H</span></div>
+          </div>
+        </div>
+        <div class="prompt"><small>O seu tema</small><span>férias</span></div>
+        <p style="font-size:.9rem;margin:14px 0 0;text-align:center">Sem palavras? Aparece um tema no ecrã para ajudar a começar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot flip" id="voting" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Votações</span>
+        <h2>Decidir em conjunto,<br>durante a reunião.</h2>
+        <p class="lead" style="margin-top:14px">Votar não é só para o anfitrião. Qualquer pessoa na sala pode propor algo para votação, e a reunião inteira responde em segundos.</p>
+        <ul class="checks">
+          <li>Qualquer participante pode apresentar uma proposta.</li>
+          <li>Todos votam no próprio ecrã, em direto.</li>
+          <li>Acabou o "depois falamos disso" para decisões simples.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="proposals">
+          <div class="proposal"><div><div class="who">Proposta da Sofia</div><div class="q">Contratar um segundo designer este trimestre?</div></div><span class="pill">Aprovada 5–1</span></div>
+          <div class="proposal"><div><div class="who">Proposta do Marek</div><div class="q">Encontro fora em Lisboa ou Cracóvia?</div></div><span class="pill">Lisboa 4–2</span></div>
+          <div class="proposal"><div><div class="who">Proposta do Tom</div><div class="q">Cancelar o ponto de situação de sexta?</div></div><span class="pill open">Em votação</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spot" id="minutes">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Gravações e atas</span>
+        <h2>Atas que guardam o essencial<br>e deixam o ruído de fora.</h2>
+        <p class="lead" style="margin-top:14px">Cada reunião é gravada e transformada numa ata. A ata guarda o que serve o propósito da reunião e deixa de fora o que não serve.</p>
+        <ul class="checks">
+          <li>Decisões, tarefas e resultados das votações.</li>
+          <li>Sem especulação nem boatos.</li>
+          <li>Nada que só serviria para criar mau ambiente na equipa.</li>
+        </ul>
+      </div>
+      <div class="visual minutes">
+        <div class="round-label">Ata · Reunião de equipa de segunda</div>
+        <div class="row"><span class="tag dec">Decisão</span><span>Lançar o novo processo de integração a 3 de março.</span></div>
+        <div class="row"><span class="tag vote">Votação</span><span>A reunião semanal passa para terça (4 a favor, 2 contra).</span></div>
+        <div class="row"><span class="tag act">Tarefa</span><span>A Lena redige o email aos clientes até sexta.</span></div>
+        <div class="row"><span class="tag" style="background:var(--line);color:var(--ink-3)">Fora da ata</span><span class="cut">Mexericos sobre o orçamento da outra equipa.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Perguntas frequentes</span>
+        <h2>Perguntas que pode ter.</h2>
+        <p class="lead" style="margin-top:14px">Não encontra a resposta? <a href="mailto:hello@example.com">Escreva-nos</a> e respondemos.</p>
+      </div>
+      <div>
+        <details>
+          <summary>O que é a Sala Nostra?</summary>
+          <p>Um serviço de reuniões online para equipas, grupos e comunidades que querem que todos participem. Além das reuniões por vídeo, tem rondas de apresentação, temas de conversa, votações que qualquer pessoa pode propor e atas escritas para a equipa.</p>
+        </details>
+        <details>
+          <summary>Quem pode propor uma votação?</summary>
+          <p>Qualquer pessoa na reunião, não só o anfitrião. Um participante propõe uma questão, todos votam no próprio ecrã e o resultado fica à vista de toda a sala.</p>
+        </details>
+        <details>
+          <summary>Como funcionam as rondas de apresentação?</summary>
+          <p>A reunião principal faz uma pausa e todos passam para grupos de cerca de cinco pessoas. Cada pessoa fala durante 30 a 60 segundos e depois os grupos baralham-se. Ao fim de algumas rondas todos se conheceram e a reunião principal continua. Com 25 pessoas, seis rondas de grupos de cinco chegam para cada par se encontrar uma vez, o que leva cerca de 15 a 30 minutos.</p>
+        </details>
+        <details>
+          <summary>E se eu não souber o que dizer?</summary>
+          <p>É para isso que servem os temas de conversa. Aparece no ecrã uma palavra como "férias" ou "desporto" e fala sobre ela. Quem organiza a reunião escolhe os temas, ou deixa que sejam sorteados.</p>
+        </details>
+        <details>
+          <summary>O que entra na ata, e o que fica de fora?</summary>
+          <p>A ata guarda o que serve o propósito da reunião: decisões, tarefas e resultados das votações. Deixa de fora a especulação e tudo o que só serviria para criar mau ambiente na equipa, como pessoas a falarem mal umas das outras.</p>
+        </details>
+        <details>
+          <summary>O que quer dizer "100 horas de reunião por mês"?</summary>
+          <p>O plano Inicial inclui até 100 horas de reuniões por conta, todos os meses. São cerca de cinco horas por dia útil, mais do que suficiente para uma pessoa ou equipa. Organizações maiores podem falar connosco sobre um plano à medida.</p>
+        </details>
+        <details>
+          <summary>Posso partilhar a minha conta com outras pessoas?</summary>
+          <p>Cada conta é para um só cliente. O limite mensal de horas existe para isso: se várias equipas precisam da Sala Nostra, cada uma deve ter o seu plano. Fale connosco e encontramos o mais indicado.</p>
+        </details>
+        <details>
+          <summary>Como pago? É seguro?</summary>
+          <p>O pagamento é feito na página segura do nosso fornecedor de pagamentos. Os dados do seu cartão são introduzidos lá e nunca chegam até nós.</p>
+        </details>
+        <details>
+          <summary>O que acontece depois de aderir?</summary>
+          <p>Configuramos a sua conta e enviamos tudo o que precisa para fazer a primeira reunião.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center">
+        <span class="eyebrow">Preços</span>
+        <h2>Planos a partir de 20 € por mês.</h2>
+        <p class="lead" style="margin:14px auto 0">Todos os planos incluem todas as funcionalidades acima. Escolha o que se ajusta ao tempo que passa em reuniões.</p>
+      </div>
+
+      <div class="plans">
+        <div class="plan featured">
+          <span class="badge">Comece aqui</span>
+          <h3>Inicial</h3>
+          <div class="for">Para uma equipa ou organizador.</div>
+          <div class="price"><b>20 €</b> <span>/ mês</span></div>
+          <ul>
+            <li><b>Até 100 horas de reunião por mês</b> por cliente</li>
+            <li>Rondas de apresentação e temas de conversa</li>
+            <li>Votações que qualquer participante pode propor</li>
+            <li>Gravações e atas</li>
+            <li>Fundos personalizados e animados</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:hello@example.com?subject=Sala%20Nostra%20Inicial">Começar</a>
+        </div>
+        <div class="plan">
+          <h3>Equipas</h3>
+          <div class="for">Para várias equipas numa organização.</div>
+          <div class="price"><span class="price-talk">Fale connosco</span></div>
+          <ul>
+            <li><b>Mais horas de reunião</b> por mês</li>
+            <li>Uma conta para cada equipa</li>
+            <li>Tudo o que o plano Inicial inclui</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:hello@example.com?subject=Sala%20Nostra%20Equipas">Contactar</a>
+        </div>
+        <div class="plan">
+          <h3>Organização</h3>
+          <div class="for">Para grupos grandes, eventos e comunidades.</div>
+          <div class="price"><span class="price-talk">Fale connosco</span></div>
+          <ul>
+            <li><b>Horas à medida da sua organização</b></li>
+            <li>Tudo o que o plano Equipas inclui</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:hello@example.com?subject=Sala%20Nostra%20Organiza%C3%A7%C3%A3o">Contactar</a>
+        </div>
+      </div>
+
+      <div class="cap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div><b>Porquê um limite mensal de horas?</b> 100 horas é muito mais do que uma equipa precisa, mas garante que cada conta serve um só cliente. É assim que mantemos os preços baixos para todos.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sala Nostra</span>
+    <span><a href="#faq">Perguntas frequentes</a> · <a href="mailto:hello@example.com">hello@example.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
