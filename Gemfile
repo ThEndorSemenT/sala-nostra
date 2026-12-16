@@ -13,7 +13,7 @@ gem "thruster", require: false
 gem "honeybadger", "~> 6.10"
 
 group :development, :test do
-  gem "webmock", "~> 3.26"
+  gem "webmock", "~> 5.1"
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "bundler-audit", require: false
   gem "brakeman", require: false
