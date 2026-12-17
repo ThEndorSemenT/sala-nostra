@@ -1,0 +1,43 @@
+/* Scroll and ambient motion for the landing page. Shared by index.html and pt.html.
+   Everything here only applies once motion.js has added .motion to <html>,
+   which it skips for people who ask for reduced motion. */
+
+.rounds .group:nth-child(2) .dot:first-child{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--terra)}
+
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--terra);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+
+.motion .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
+.motion .reveal.in{opacity:1;transform:none}
+
+/* Hero meeting: bars fill, speaker moves around the room */
+.motion .room .fill{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .5s}
+.motion .room.in .fill{transform:none}
+.motion .tile{transition:outline-color .4s,transform .4s}
+.motion .tile:not(.speaking){outline:3px solid transparent;outline-offset:2px}
+.motion .tile.speaking{transform:scale(1.03)}
+
+/* Introduction rounds: each round arrives in turn */
+.motion .rounds > div{opacity:0;transform:translateX(-16px);transition:opacity .6s,transform .6s}
+.motion .visual.in .rounds > div{opacity:1;transform:none}
+.motion .visual.in .rounds > div:nth-child(2){transition-delay:.45s}
+.motion .visual.in .rounds > div:nth-child(3){transition-delay:.9s}
+
+/* Topic prompt word flips to the next topic */
+.prompt span{display:inline-block;transition:opacity .35s,transform .35s}
+.prompt span.out{opacity:0;transform:translateY(-12px)}
+.prompt span.enter{opacity:0;transform:translateY(12px);transition:none}
+
+/* Voting now: a live dot */
+.pill.open::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.motion .pill.open::before{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+/* Minutes: the line that is left out gets struck through as you arrive */
+.motion .minutes .cut{text-decoration:none;background:linear-gradient(var(--terra),var(--terra)) no-repeat 0 55%/0% 2px;transition:background-size .9s ease 1s}
+.motion .minutes.in .cut{background-size:100% 2px}
+
+/* Featured plan price settles in */
+.motion .plan.featured .price b{display:inline-block;transition:transform .7s cubic-bezier(.2,1.4,.4,1) .3s}
+.motion .plan.featured:not(.in) .price b{transform:scale(.6)}
+.rounds-note{margin:14px 0 0;font-size:.9rem;color:var(--ink-3)}
+.rounds-note b{color:var(--terra)}

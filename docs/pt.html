@@ -169,7 +169,43 @@
       .rounds{grid-template-columns:1fr}
       .plan{padding:26px}
     }
+    /* Bold palette */
+    :root{--terra:#d63c0a;--terra-dark:#a82e06;--terra-soft:#ffe3d3;--olive:#4f9d0b;--olive-soft:#e6f5d5;--night:#16110e;--glow:#ff7a3d}
+    header{background:rgba(22,17,14,.94);border-bottom-color:#2e2620}
+    .brand{color:#fff}
+    nav a{color:#d6cfc7}
+    nav a:hover{color:#fff}
+    .lang{background:transparent;border-color:#3d342c}
+    .lang a{color:#b5aca3}
+    .lang a[aria-current="page"]{background:var(--terra);color:#fff}
+    .hero{background:radial-gradient(ellipse at 85% 20%,rgba(232,69,15,.35),transparent 55%),var(--night);color:#fff}
+    .hero h1 em{color:var(--glow)}
+    .hero .eyebrow{color:var(--glow)}
+    .hero .lead{color:#d6cfc7}
+    .hero .btn-ghost{background:transparent;color:#fff;border-color:#5a4f46}
+    .hero .btn-ghost:hover{border-color:#fff}
+    .room{box-shadow:0 30px 80px -20px rgba(232,69,15,.45);color:var(--ink)}
+    #voting .visual{color:var(--ink)}
+    .icon{background:var(--terra);color:#fff}
+    #voting{background:var(--terra)!important;border:0!important;color:#fff}
+    #voting .eyebrow{color:#fff;opacity:.85}
+    #voting .lead,#voting .checks li{color:#fff3ec}
+    #voting .checks li:before{border-color:#fff}
+    #voting .visual{border:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+    .plan.featured{background:var(--terra);border-color:var(--terra);color:#fff}
+    .plan.featured .badge{background:var(--night)}
+    .plan.featured .for,.plan.featured .price span,.plan.featured li{color:#ffe3d3}
+    .plan.featured li b{color:#fff}
+    .plan.featured li:before{border-color:#fff}
+    .plan.featured .btn-primary{background:#fff;color:var(--terra-dark)}
+    .plan.featured .btn-primary:hover{background:var(--night);color:#fff}
+    .cap{background:var(--night);color:#d6cfc7}
+    .cap b{color:#fff}
+    .cap svg{color:var(--glow)}
+    footer{background:var(--night);color:#a8a29e}
+    footer a{color:#e7e5e4}
   </style>
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body>
 
@@ -296,7 +332,8 @@
             <div class="group"><span class="dot t1">C</span><span class="dot t2">D</span><span class="dot t3">H</span></div>
           </div>
         </div>
-        <div class="prompt"><small>O seu tema</small><span>férias</span></div>
+        <p class="rounds-note">Siga o <b>A</b>: pessoas novas em cada ronda.</p>
+        <div class="prompt" data-words="férias,justiça,desporto,música,primeiro emprego,cozinha"><small>O seu tema</small><span>férias</span></div>
         <p style="font-size:.9rem;margin:14px 0 0;text-align:center">Sem palavras? Aparece um tema no ecrã para ajudar a começar.</p>
       </div>
     </div>
@@ -456,5 +493,6 @@
   </div>
 </footer>
 
+<script src="motion.js" defer></script>
 </body>
 </html>

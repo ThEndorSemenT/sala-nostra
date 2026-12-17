@@ -10,7 +10,7 @@
 
 ## Website
 
-The landing page is a static site: `docs/index.html` in English and `docs/pt.html` in European Portuguese, linked by an EN/PT toggle in the navbar. Any change to one page must be made to the other. It is served by GitHub Pages from the `docs/` folder (the same setup as `service-radar-pages`). The notes in `docs/` are excluded from the Pages build by `docs/_config.yml`. The Rails app stays in the repository for payments later, but the landing page no longer needs it.
+The landing page is a static site: `docs/index.html` in English and `docs/pt.html` in European Portuguese, linked by an EN/PT toggle in the navbar. Any change to one page must be made to the other. Both load `docs/motion.css` and `docs/motion.js` for the scroll reveals and small animations (speaker moving round the hero meeting, vote bars filling, topic words cycling, the left-out line in the minutes being struck through). They are switched off for visitors who ask their system for reduced motion, and the page still reads fully without JavaScript. It is served by GitHub Pages from the `docs/` folder (the same setup as `service-radar-pages`). The notes in `docs/` are excluded from the Pages build by `docs/_config.yml`. The Rails app stays in the repository for payments later, but the landing page no longer needs it.
 
 ## Features
 
